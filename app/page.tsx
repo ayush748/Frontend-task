@@ -1,95 +1,71 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
 
-export default function Home() {
+import { useEffect, useState } from "react";
+import { Patient } from "./types";
+import Header from "./components/Header";
+import Tabs from "./components/Tabs";
+import Filters from "./components/Filters";
+import PatientTable from "./components/PatientTable";
+import PatientCard from "./components/PatientCard";
+import Pagination from "./components/Pagination";
+
+export default function Page() {
+  const [patients, setPatients] = useState<Patient[]>([]);
+  const [view, setView] = useState<"table" | "card">("table");
+
+  const [selectedIssue, setSelectedIssue] = useState("");
+  const [sort, setSort] = useState("");
+  const [search, setSearch] = useState("");
+
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+
+  const limit = 10;
+  const issues = ["Fever", "Headache", "Sore throat", "Sprained ankle", "Rash", "Ear infection", "Sinusitis"];
+
+  useEffect(() => {
+    const fetchPatients = async () => {
+      const res = await fetch(
+        `/api/patients?page=${page}&limit=${limit}&search=${search}&issue=${selectedIssue}&sort=${sort}`
+      );
+      const data = await res.json();
+      setPatients(data.data);
+      setTotal(data.total);
+    };
+    fetchPatients();
+  }, [page, limit, search, selectedIssue, sort]);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <main className="min-h-screen bg-gray-50">
+      <Header total={total} onDownload={() => {}} onAdd={() => {}} />
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
+      <div className="max-w-[1200px] mx-auto px-6 py-6">
+        <Tabs view={view} onChange={setView} />
+
+        <Filters
+          issues={issues}
+          selected={selectedIssue}
+          onSelect={setSelectedIssue}
+          sort={sort}
+          onSort={setSort}
+        />
+
+        <div className="mt-6">
+          {view === "table" ? (
+            <PatientTable items={patients} />
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {patients.map((p) => (
+                <PatientCard key={p.patient_id} p={p} />
+              ))}
+            </div>
+          )}
         </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+
+        <div className="mt-6 flex justify-end">
+          <Pagination page={page} onPage={setPage} total={total} limit={limit} />
+        </div>
+      </div>
+    </main>
   );
 }

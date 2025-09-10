@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏥 Patient Directory – Frontend Task
 
-## Getting Started
+This project is a **Next.js + TypeScript + TailwindCSS** application that displays a list of patients in both **Table View** and **Card View**.  
+It implements **search, filter, sort, and pagination** functionality using a local API endpoint.  
+The UI is designed to closely match the given Figma design.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Tech Stack
+- **Next.js 13 (App Router)**
+- **TypeScript**
+- **TailwindCSS**
+- **jsPDF** (for PDF export)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ✨ Features
+- 📋 **Table View** – Patients listed with ID, Name, Age, Medical Issue, Address, Phone, and Email.
+- 🃏 **Card View** – Responsive card layout with photo, details, and colored issue badges.
+- 🔍 **Search** – Filter patients by name.
+- 🎯 **Filter** – Filter by medical issue.
+- ↕️ **Sort** – Sort by name or age.
+- 📄 **Pagination** – Navigate patient list page by page.
+- ⬇️ **Download PDF** – Export current patient list to PDF.
+- ➕ **Add Button** – Placeholder for adding new patients (can be extended with a modal form).
+- 🎨 **Responsive Design** – Works across desktops and smaller screens with horizontal scroll for tables.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📂 Project Structure
