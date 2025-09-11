@@ -25,33 +25,7 @@ The UI is designed to closely match the given Figma design.
 - ➕ **Add Button** – Placeholder for adding new patients (can be extended with a modal form).
 - 🎨 **Responsive Design** – Works across desktops and smaller screens with horizontal scroll for tables.
 
----
 
-## 📂 Project Structure
-frontend-task/
-├─ app/
-│ ├─ api/
-│ │ └─ patients/
-│ │ └─ route.ts # API endpoint serving patient data
-│ ├─ components/ # Reusable UI components
-│ │ ├─ Header.tsx
-│ │ ├─ Tabs.tsx
-│ │ ├─ Filters.tsx
-│ │ ├─ PatientTable.tsx
-│ │ ├─ PatientRow.tsx
-│ │ ├─ PatientCard.tsx
-│ │ ├─ Pagination.tsx
-│ │ └─ Badge.tsx
-│ ├─ types.ts # Shared TypeScript types (Patient, Contact)
-│ ├─ globals.css # Tailwind base styles
-│ └─ page.tsx # Main entry page
-├─ public/
-│ ├─ data/patients.json # Mock data (provided)
-│ └─ default-avatar.png # Fallback avatar
-├─ tailwind.config.js
-├─ tsconfig.json
-├─ package.json
-└─ README.md
 
 
 ---
